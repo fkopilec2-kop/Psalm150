@@ -4,9 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Библиотека — Псалом 150</title>
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="assets/css/styles.css" />
 </head>
-<body>
+<body data-page="library">
   <div id="drawerBackdrop" class="drawer-backdrop" aria-hidden="true"></div>
   <aside id="sideDrawer" class="drawer" aria-label="Меню навигации" aria-hidden="true">
     <div class="drawer-top">
@@ -73,27 +73,33 @@
   </div>
 
   <!-- Полноэкранный просмотрщик страниц выпуска -->
-  <div id="issueViewerModal" class="issue-viewer" aria-hidden="true">
-    <div class="issue-viewer-hover-zone" aria-hidden="true"></div>
+  <div id="issueViewerModal" class="issue-viewer" role="dialog" aria-modal="true" aria-label="Просмотр выпуска" aria-hidden="true">
     <div class="issue-viewer-topbar">
-      <div class="issue-viewer-title-wrap">
-        <strong id="issueViewerTitle">Выпуск</strong>
-        <span id="issueViewerPageInfo" class="issue-viewer-page-info"></span>
-      </div>
-      <div class="issue-viewer-controls">
-        <button id="issuePrevPageBtn" type="button" class="viewer-btn">← Назад</button>
-        <button id="issueNextPageBtn" type="button" class="viewer-btn">Вперёд →</button>
-        <button id="issueSpreadToggleBtn" type="button" class="viewer-btn">Разворот</button>
-        <button id="issueFullscreenBtn" type="button" class="viewer-btn" title="На весь экран">⛶</button>
-        <button id="issueCloseViewerBtn" type="button" class="viewer-btn viewer-close-btn">✕ Закрыть</button>
-      </div>
+      <strong id="issueViewerTitle" class="issue-viewer-title">Выпуск</strong>
+      <span id="issueViewerPageInfo" class="issue-viewer-page-info" aria-live="polite"></span>
+      <button id="issueCloseViewerBtn" type="button" class="viewer-btn viewer-close-btn" aria-label="Закрыть" title="Закрыть (Esc)">✕</button>
     </div>
     <div id="issueViewerStage" class="issue-viewer-stage">
-      <img id="issuePageImage" class="issue-page-image" alt="" />
-      <div id="issueViewerStatus" class="issue-viewer-status"></div>
+      <div class="issue-viewer-pages">
+        <img id="issuePageImage" class="issue-page-image" alt="" draggable="false" />
+        <img id="issuePageImageRight" class="issue-page-image" alt="" draggable="false" />
+      </div>
+    </div>
+    <div id="issueViewerStatus" class="issue-viewer-status"></div>
+    <div class="issue-viewer-bottombar">
+      <button id="issuePrevPageBtn" type="button" class="viewer-btn" aria-label="Предыдущая страница" title="Назад (←)">‹<span class="viewer-btn-label">Назад</span></button>
+      <div class="viewer-zoom-group">
+        <button id="issueZoomOutBtn" type="button" class="viewer-btn viewer-icon-btn" aria-label="Уменьшить" title="Уменьшить (−)">−</button>
+        <button id="issueZoomResetBtn" type="button" class="viewer-btn viewer-zoom-label" aria-label="Сбросить масштаб" title="По размеру экрана (0)">100%</button>
+        <button id="issueZoomInBtn" type="button" class="viewer-btn viewer-icon-btn" aria-label="Увеличить" title="Увеличить (+)">+</button>
+      </div>
+      <button id="issueNextPageBtn" type="button" class="viewer-btn" aria-label="Следующая страница" title="Вперёд (→)"><span class="viewer-btn-label">Вперёд</span>›</button>
+      <button id="issueSpreadToggleBtn" type="button" class="viewer-btn"><span class="viewer-btn-label">Разворот</span></button>
+      <button id="issueFullscreenBtn" type="button" class="viewer-btn viewer-icon-btn" aria-label="На весь экран" title="На весь экран">⛶</button>
     </div>
   </div>
 
-  <script src="app.js"></script>
+  <script src="assets/js/data.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
 </body>
 </html>
